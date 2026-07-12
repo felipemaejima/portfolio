@@ -4,6 +4,7 @@ use App\Modules\Auth\Providers\AuthServiceProvider;
 use App\Modules\Education\Providers\EducationServiceProvider;
 use App\Modules\Experience\Providers\ExperienceServiceProvider;
 use App\Modules\Project\Providers\ProjectServiceProvider;
+use App\Modules\Service\Providers\ServiceServiceProvider;
 use App\Modules\Skill\Providers\SkillServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Support\Storage\StorageServiceProvider;
@@ -16,4 +17,5 @@ return [
     SkillServiceProvider::class,
     ExperienceServiceProvider::class,
     EducationServiceProvider::class,
+    ServiceServiceProvider::class,
 ];
