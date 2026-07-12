@@ -25,7 +25,7 @@ Não há SSR. O front é estático; a API é a única fonte de dados.
 
 ### Stack e dependências (escolhas iniciais)
 
-- **API:** Laravel (PHP). Autenticação JWT. Geração de PDF para o CV.
+- **API:** Laravel (PHP). Autenticação Sanctum. Geração de PDF para o CV.
 - **Front:** Vue como SPA, sem SSR. Build estático servido isoladamente.
 - **Infra:** monorepo coordenado por Docker Compose. Front e API deployados como
   artefatos separados.
@@ -43,7 +43,7 @@ todo lugar.
 | # | Decisão | Justificativa |
 |---|---------|---------------|
 | AD-1 | **SPA + API separadas** (não Inertia/SSR) | O contrato de API é o artefato central; front e back evoluem e deployam de forma independente. |
-| AD-2 | **Autenticação via JWT (Bearer token)** | Front guarda o token e envia `Authorization: Bearer <token>`; API stateless, sem sessão/cookie. |
+| AD-2 | **Autenticação via Sanctum (Bearer token)** | Front guarda o token e envia `Authorization: Bearer <token>`; API stateless, sem sessão/cookie. |
 | AD-3 | **Versionamento de API sob `/api/v1`** | Permite evolução sem quebra. |
 | AD-4 | **Serialização exclusivamente via API Resources** | Nunca retornar model Eloquent cru; o formato de saída é contrato, não detalhe. |
 | AD-5 | **Validação via Form Requests** | Entrada validada na borda; erros em formato padronizado (seção 7). |
@@ -140,15 +140,15 @@ abstraído atrás da API (AD-7); o contrato público não muda quando o Serviço
 
 Convenções:
 - **Público** = acessível sem autenticação (somente leitura).
-- **Admin** = requer token JWT válido; escrita.
+- **Admin** = requer token Token válido; escrita.
 - Listagens retornam a coleção completa, ordenada conforme a seção 6.
 
-### Autenticação (JWT)
+### Autenticação (Sanctum)
 | Método | Rota | Acesso | Descrição |
 |--------|------|--------|-----------|
-| POST | `/api/v1/login` | Público | Autentica o admin; retorna o token JWT. |
+| POST | `/api/v1/login` | Público | Autentica o admin; retorna o token. |
 | POST | `/api/v1/logout` | Admin | Invalida o token atual. |
-| POST | `/api/v1/refresh` | Admin | Renova o token JWT. |
+| POST | `/api/v1/refresh` | Admin | Renova o token. |
 | GET | `/api/v1/me` | Admin | Retorna o usuário autenticado (alimenta o estado do front). |
 
 ### Perfil / Sobre
@@ -216,9 +216,9 @@ layout do documento são detalhe da spec local `/specs/api`.
 
 ## 5. Autenticação e autorização
 
-**Fluxo (AD-2, JWT / Bearer):**
+**Fluxo (AD-2, Sanctum / Bearer):**
 1. Front envia `POST /api/v1/login` com credenciais.
-2. API retorna um token JWT.
+2. API retorna um token.
 3. Front armazena o token e o envia em `Authorization: Bearer <token>` nas
    requisições autenticadas.
 4. `POST /api/v1/refresh` renova o token; `POST /api/v1/logout` o invalida.
