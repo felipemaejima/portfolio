@@ -2,6 +2,7 @@
 
 use App\Modules\Auth\Providers\AuthServiceProvider;
 use App\Modules\Project\Providers\ProjectServiceProvider;
+use App\Modules\Skill\Providers\SkillServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Support\Storage\StorageServiceProvider;
 
@@ -10,4 +11,5 @@ return [
     StorageServiceProvider::class,
     AuthServiceProvider::class,
     ProjectServiceProvider::class,
+    SkillServiceProvider::class,
 ];
