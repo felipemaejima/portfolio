@@ -10,6 +10,8 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // API routes are registered per module by each module's ServiceProvider
+        // under the /api/v1 prefix — see App\Support\Modules\ModuleServiceProvider.
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //
