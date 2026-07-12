@@ -3,6 +3,10 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Modules\Auth\Enums\Availability;
+use App\Modules\Auth\Enums\LanguageLevel;
+use App\Modules\Auth\Enums\Role;
+use App\Modules\Auth\Enums\WorkMode;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -40,6 +44,33 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is the admin.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => Role::Admin,
+        ]);
+    }
+
+    /**
+     * Fill the presentation ("Sobre") fields with sample data.
+     */
+    public function withProfile(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'description' => fake()->paragraph(),
+            'location' => ['city' => 'São Paulo', 'state' => 'SP', 'country' => 'Brasil'],
+            'availability' => [Availability::CLT, Availability::PJ],
+            'work_modes' => [WorkMode::Remote, WorkMode::Hybrid],
+            'languages' => [
+                ['language' => 'Português', 'level' => LanguageLevel::Native->value],
+                ['language' => 'Inglês', 'level' => LanguageLevel::Advanced->value],
+            ],
         ]);
     }
 }
