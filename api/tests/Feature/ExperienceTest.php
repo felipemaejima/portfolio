@@ -38,6 +38,15 @@ it('validates experience input', function () {
         ->assertJsonValidationErrors(['role', 'company_name', 'activities', 'end_date']);
 });
 
+it('rejects an end_date before the existing start_date on update', function () {
+    $token = experienceAdminToken();
+    $experience = Experience::factory()->create(['start_date' => '2022-01-01', 'end_date' => null]);
+
+    $this->withToken($token)->putJson("/api/v1/experiences/{$experience->id}", ['end_date' => '2020-01-01'])
+        ->assertStatus(422)
+        ->assertJsonValidationErrors('end_date');
+});
+
 it('lets the admin CRUD an experience', function () {
     $token = experienceAdminToken();
 
