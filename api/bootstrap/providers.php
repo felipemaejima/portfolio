@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Auth\Providers\AuthServiceProvider;
+use App\Modules\Education\Providers\EducationServiceProvider;
 use App\Modules\Experience\Providers\ExperienceServiceProvider;
 use App\Modules\Project\Providers\ProjectServiceProvider;
 use App\Modules\Skill\Providers\SkillServiceProvider;
@@ -14,4 +15,5 @@ return [
     ProjectServiceProvider::class,
     SkillServiceProvider::class,
     ExperienceServiceProvider::class,
+    EducationServiceProvider::class,
 ];
