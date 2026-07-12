@@ -24,6 +24,13 @@ class DiskMediaStorage implements MediaStorage
         return $file->store($directory, $this->disk);
     }
 
+    public function put(string $path, string $contents): string
+    {
+        Storage::disk($this->disk)->put($path, $contents);
+
+        return $path;
+    }
+
     public function url(string $path): string
     {
         return URL::temporarySignedRoute(

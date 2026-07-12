@@ -18,6 +18,11 @@ interface MediaStorage
     public function store(UploadedFile $file, string $directory): string;
 
     /**
+     * Persist raw contents (e.g. a generated PDF) at the given path and return it.
+     */
+    public function put(string $path, string $contents): string;
+
+    /**
      * A temporary, signed URL granting time-limited access to the stored path.
      */
     public function url(string $path): string;

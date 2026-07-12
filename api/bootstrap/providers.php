@@ -2,6 +2,7 @@
 
 use App\Modules\Auth\Providers\AuthServiceProvider;
 use App\Modules\Contact\Providers\ContactServiceProvider;
+use App\Modules\Cv\Providers\CvServiceProvider;
 use App\Modules\Education\Providers\EducationServiceProvider;
 use App\Modules\Experience\Providers\ExperienceServiceProvider;
 use App\Modules\Project\Providers\ProjectServiceProvider;
@@ -20,4 +21,5 @@ return [
     EducationServiceProvider::class,
     ServiceServiceProvider::class,
     ContactServiceProvider::class,
+    CvServiceProvider::class,
 ];
